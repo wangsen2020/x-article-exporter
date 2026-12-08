@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0
+
+- Added a centered review prompt modal on X after 5 successful exports (repeating at most 3 times: 5th, 20th, and 35th exports).
+- Included a 10-second hover-pausable countdown, top-right close button, backdrop/Escape dismissal, direct Chrome Web Store review link, and issue-feedback link.
+- Supported light/dark X themes, RTL (`ar`) layout, and all 7 extension locales.
+
 ## 2.8.1
 
 - Added the official **XExport** brand identity (`short_name: "XExport"`, updated all Chrome Web Store locale titles and summaries, added `zh_CN` locale strings, and updated the popup, visual guide, archive header, and README docs).

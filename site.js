@@ -3,6 +3,9 @@
 // 测试里用 require 取同一份。
 (function (root) {
   const SITE = 'https://xexport.goodexts.com';
+  const CHROME_STORE_REVIEW_URL =
+    'https://chromewebstore.google.com/detail/x-article-to-pdf/akmedeebhjkchcpocceffimhpmfjimhn/reviews';
+  const FEEDBACK_URL = 'https://github.com/wangsen2020/x-article-exporter/issues';
 
   // 子站只有 en（无前缀）/ zh / pt-br / es，其他界面语言一律落到英文页。
   function siteLocalePrefix(uiLang) {
@@ -28,7 +31,14 @@
     return `${SITE}${siteLocalePrefix(uiLang)}/uninstall?${params}`;
   }
 
-  const api = { SITE, siteLocalePrefix, welcomeUrl, uninstallUrl };
+  const api = {
+    SITE,
+    CHROME_STORE_REVIEW_URL,
+    FEEDBACK_URL,
+    siteLocalePrefix,
+    welcomeUrl,
+    uninstallUrl,
+  };
   root.XAESite = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -6,5 +6,35 @@
   "extDescription": {
     "message": "XExport salva artigos, posts e threads do X (Twitter) em PDF, Google Docs, Drive, Markdown ou HTML. Importe Markdown no editor.",
     "description": "Extension description"
+  },
+  "reviewModalTitle": {
+    "message": "$COUNT$ artigos exportados",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "reviewModalDesc": {
+    "message": "O XExport é gratuito e de código aberto. Se ele economiza seu tempo, uma avaliação de 10 segundos na Chrome Web Store faz toda a diferença!"
+  },
+  "reviewModalRateBtn": {
+    "message": "Deixar uma avaliação"
+  },
+  "reviewModalFeedbackBtn": {
+    "message": "Relatar um problema"
+  },
+  "reviewModalCountdown": {
+    "message": "$SEC$s",
+    "placeholders": {
+      "sec": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "reviewModalClose": {
+    "message": "Fechar"
   }
 }

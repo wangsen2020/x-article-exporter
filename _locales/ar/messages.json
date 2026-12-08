@@ -6,5 +6,35 @@
   "extDescription": {
     "message": "يحفظ XExport مقالات ومنشورات وسلاسل X (Twitter) بصيغة PDF أو Google Docs أو Drive أو Markdown أو HTML مع أرشيف محلي دون اتصال.",
     "description": "Extension description"
+  },
+  "reviewModalTitle": {
+    "message": "تم تصدير $COUNT$ مقالات لك",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "reviewModalDesc": {
+    "message": "إضافة XExport مجانية ومفتوحة المصدر. إذا وفّرت وقتك، فإن تقييمًا سريعًا في 10 ثوانٍ على متجر Chrome يعني الكثير!"
+  },
+  "reviewModalRateBtn": {
+    "message": "ترك تقييم"
+  },
+  "reviewModalFeedbackBtn": {
+    "message": "الإبلاغ عن مشكلة"
+  },
+  "reviewModalCountdown": {
+    "message": "$SEC$s",
+    "placeholders": {
+      "sec": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "reviewModalClose": {
+    "message": "إغلاق"
   }
 }

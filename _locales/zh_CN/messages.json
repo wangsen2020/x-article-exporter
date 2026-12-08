@@ -6,5 +6,35 @@
   "extDescription": {
     "message": "XExport 一键将 X (Twitter) 长文、帖子与推文串保存为可搜索 PDF、Google Docs、Google Drive、Markdown 或离线 HTML，支持导入长文编辑器。",
     "description": "Extension description"
+  },
+  "reviewModalTitle": {
+    "message": "已帮你成功导出 $COUNT$ 篇文章",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "reviewModalDesc": {
+    "message": "本插件免费开源且持续维护。如果觉得好用，欢迎花 10 秒去商店留个评价支持一下！"
+  },
+  "reviewModalRateBtn": {
+    "message": "去商店留个评价"
+  },
+  "reviewModalFeedbackBtn": {
+    "message": "遇到问题"
+  },
+  "reviewModalCountdown": {
+    "message": "$SEC$s",
+    "placeholders": {
+      "sec": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "reviewModalClose": {
+    "message": "关闭"
   }
 }

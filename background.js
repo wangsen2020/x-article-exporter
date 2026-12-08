@@ -7,7 +7,7 @@
 // 所有格式都统一走 viewer.html：它渲染正文、内联图片存档、产出文件，
 // 再由这里用 chrome.downloads 落盘——这样才拿得到完整的保存路径。
 
-importScripts('archive.js', 'site.js', 'gdrive.js');
+importScripts('archive.js', 'site.js', 'gdrive.js', 'review.js');
 
 // jobs 只存「回调」这种活不过重启的东西；任务负载放 chrome.storage.session。
 // MV3 的 service worker 会在空闲约 30s 后被回收，万字长文导出远超这个时间——
@@ -359,6 +359,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     sendResponse({});
     (async () => {
       const p = (await chrome.storage.session.get(jobKey(msg.id)))[jobKey(msg.id)] || {};
+      const review =
+        msg.ok && !msg.cancelled && self.XAEReview
+          ? await self.XAEReview.recordExportForReview().catch(() => null)
+          : null;
       await tell(msg.id, j.srcTabId || p.srcTabId, {
         ok: !!msg.ok,
         cancelled: !!msg.cancelled,
@@ -369,6 +373,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         webViewLink: msg.webViewLink || '',
         fileId: msg.fileId || '',
         filename: msg.filename || '',
+        reviewPrompt: review && review.shouldShow ? { count: review.count } : null,
       });
       const t = viewerTab || p.tabId;
       if (t) chrome.tabs.remove(t).catch(() => {});
@@ -386,6 +391,29 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.cmd === 'openGuide') {
     chrome.tabs.create({ url: chrome.runtime.getURL('guide.html') });
     return false;
+  }
+
+  if (msg.cmd === 'reviewAction') {
+    const action = msg.action;
+    (async () => {
+      if (self.XAEReview) {
+        if (action === 'reviewed') {
+          await self.XAEReview.setReviewStatus('reviewed');
+          if (self.XAESite && self.XAESite.CHROME_STORE_REVIEW_URL) {
+            await chrome.tabs.create({ url: self.XAESite.CHROME_STORE_REVIEW_URL });
+          }
+        } else if (action === 'feedback') {
+          await self.XAEReview.setReviewStatus('dismissed');
+          if (self.XAESite && self.XAESite.FEEDBACK_URL) {
+            await chrome.tabs.create({ url: self.XAESite.FEEDBACK_URL });
+          }
+        } else {
+          await self.XAEReview.setReviewStatus('dismissed');
+        }
+      }
+      sendResponse({ ok: true });
+    })().catch((e) => sendResponse({ ok: false, error: String((e && e.message) || e) }));
+    return true;
   }
 
   // options 页请求打开某个已存档快照
