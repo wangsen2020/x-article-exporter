@@ -6,5 +6,35 @@
   "extDescription": {
     "message": "XExport simpan Artikel, post & thread X (Twitter) ke PDF, Google Docs, Drive, Markdown, atau HTML. Impor Markdown ke editor X.",
     "description": "Extension description"
+  },
+  "reviewModalTitle": {
+    "message": "$COUNT$ artikel telah diekspor untuk Anda",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "reviewModalDesc": {
+    "message": "XExport gratis dan bersumber terbuka. Jika membantu Anda, ulasan singkat 10 detik di Chrome Web Store sangat berarti!"
+  },
+  "reviewModalRateBtn": {
+    "message": "Tulis ulasan"
+  },
+  "reviewModalFeedbackBtn": {
+    "message": "Laporkan masalah"
+  },
+  "reviewModalCountdown": {
+    "message": "$SEC$s",
+    "placeholders": {
+      "sec": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "reviewModalClose": {
+    "message": "Tutup"
   }
 }

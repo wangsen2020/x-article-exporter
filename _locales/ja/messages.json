@@ -6,5 +6,35 @@
   "extDescription": {
     "message": "XExportでX(Twitter)の記事・ポスト・スレッドをPDF、Googleドキュメント、Drive、Markdown、HTMLで保存。Markdown取込対応。",
     "description": "Extension description"
+  },
+  "reviewModalTitle": {
+    "message": "$COUNT$ 件の記事をエクスポートしました",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "reviewModalDesc": {
+    "message": "XExport は無料のオープンソースです。役に立ったら、Chrome ウェブストアで 10 秒のレビューをお願いします！"
+  },
+  "reviewModalRateBtn": {
+    "message": "ストアでレビューを書く"
+  },
+  "reviewModalFeedbackBtn": {
+    "message": "不具合を報告"
+  },
+  "reviewModalCountdown": {
+    "message": "$SEC$s",
+    "placeholders": {
+      "sec": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "reviewModalClose": {
+    "message": "閉じる"
   }
 }
