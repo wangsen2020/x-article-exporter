@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "XExport — 免费 X/Twitter 长文导出：推文转 PDF · Docs/Markdown",
+    "message": "XExport — 免费保存 X 文章和长推为 PDF",
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "100% 免费将 X (Twitter) 长文与推文串保存为 PDF、Google Docs、Drive、Markdown 或 HTML，支持一键复制 Markdown 到 Notion/Obsidian。",
+    "message": "免费保存 X 文章和长推，保留正文与图片，方便离线阅读。支持复制 Markdown，并在本地存档中按作者查找内容。",
     "description": "Extension description"
   },
   "reviewModalTitle": {

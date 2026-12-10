@@ -6,9 +6,9 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LOCALES = ['en', 'zh_CN', 'ja', 'es', 'pt_BR', 'id', 'ar'];
 
-test('manifest.json is version 2.10.0 with unchanged permissions', () => {
+test('manifest.json is version 2.10.1 with unchanged permissions', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
-  assert.equal(manifest.version, '2.10.0');
+  assert.equal(manifest.version, '2.10.1');
   assert.deepEqual(manifest.permissions, ['debugger', 'downloads', 'identity', 'storage', 'unlimitedStorage']);
 });
 
@@ -20,8 +20,8 @@ test('all 7 locale catalogs highlight free wording within Chrome Web Store limit
     const desc = json.extDescription?.message || '';
     assert.ok(name.length > 0 && name.length <= 75, `${loc} extName length ${name.length} out of bounds`);
     assert.ok(desc.length > 0 && desc.length <= 132, `${loc} extDescription length ${desc.length} out of bounds`);
-    assert.match(name, /Free|免费|無料|Gratis|Grátis|مجاني/);
-    assert.match(desc, /free|免费|無料|gratis|grátis|مجانية/i);
+    assert.match(name, /free|免费|無料|gratis|grátis|مجاني|مجانًا/i);
+    assert.match(desc, /free|免费|無料|gratis|grátis|مجاني|مجانًا/i);
   }
 });
 

@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "XExport — 無料 X記事→PDF変換・スレッド保存 · Docs/Markdown",
+    "message": "XExport — Xの記事を無料でPDF保存",
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "完全無料のX(Twitter)保存ツール。長文記事やスレッドをPDF、Googleドキュメント、Drive、Markdown、HTMLで保存・Notionへコピー。",
+    "message": "Xの記事やスレッドを画像付きPDFとして無料保存。Markdownのコピーとローカルのアーカイブ管理にも対応。",
     "description": "Extension description"
   },
   "reviewModalTitle": {

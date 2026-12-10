@@ -1,0 +1,7 @@
+XExport te ayuda a guardar artículos e hilos útiles de X para leerlos después. Conserva texto e imágenes en un PDF legible o copia Markdown limpio para tus notas. La extensión es gratuita.
+
+Exporta desde el menú de una publicación o desde la ventana de la barra de herramientas. Organiza los elementos guardados en el archivo local y búscalos por autor.
+
+La conexión opcional con Google permite crear un documento editable o guardar un PDF en tu propio Drive. Actívala solo si la necesitas; estas acciones requieren autorización de Google.
+
+El resultado depende del contenido accesible en tu sesión de X y del diseño de la página. Revísalo antes de compartirlo. La extensión no evita las restricciones de acceso.
