@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "XExport: X مقالة إلى PDF - تصدير سلاسل ومقالات X/Twitter",
+    "message": "XExport — مجاني: تصدير مقالات وسلاسل X إلى PDF وMarkdown",
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "يحفظ XExport مقالات ومنشورات وسلاسل X (Twitter) بصيغة PDF أو Google Docs أو Drive أو Markdown أو HTML مع أرشيف محلي دون اتصال.",
+    "message": "أداة مجانية 100% لتصدير مقالات وسلاسل X (Twitter) إلى PDF وGoogle Docs وDrive وMarkdown وHTML أو نسخها إلى Notion.",
     "description": "Extension description"
   },
   "reviewModalTitle": {

@@ -74,6 +74,7 @@
       tipPdfHint: 'Right-click: pick format',
       fmtPdf: 'PDF',
       fmtMd: 'Markdown',
+      fmtCopyMd: 'Copy Markdown (Notion/Obsidian)',
       fmtHtml: 'HTML (self-contained)',
       fmtGrok: 'Grok Markdown (AI rewrite)',
       fmtGDoc: '↗ Google Docs',
@@ -85,6 +86,8 @@
       grokFailed: (e) => `Grok failed (${e}) — the plain Markdown option still works`,
       grokBusy: 'A Grok rewrite is already running…',
       mdDone: (blocks) => `Markdown downloaded — ${blocks} blocks`,
+      copyMdDone: 'Markdown copied to clipboard — ready for Notion / Obsidian',
+      copyMdFailed: 'Failed to copy Markdown to clipboard',
       busy: 'Export already in progress…',
       notPost: 'Open a specific post or article first',
       needForeground: 'Keep this tab in the foreground so images can load…',
@@ -122,6 +125,7 @@
       tipPdfHint: '右键：选择格式',
       fmtPdf: 'PDF',
       fmtMd: 'Markdown',
+      fmtCopyMd: '复制 Markdown（Notion/Obsidian）',
       fmtHtml: 'HTML（自包含）',
       fmtGrok: 'Grok Markdown（AI 整理）',
       fmtGDoc: '↗ Google Docs（在线文档）',
@@ -133,6 +137,8 @@
       grokFailed: (e) => `Grok 整理失败（${e}），普通 Markdown 导出仍可用`,
       grokBusy: 'Grok 正在整理上一篇，请稍候…',
       mdDone: (blocks) => `已下载 Markdown：${blocks} 个块`,
+      copyMdDone: '已复制 Markdown，可直接粘贴到 Notion / Obsidian',
+      copyMdFailed: '复制 Markdown 到剪贴板失败',
       busy: '正在导出中，请稍候…',
       notPost: '请在具体的推文页或长文页运行',
       needForeground: '请把本标签页切回前台，导出才能加载图片…',
@@ -958,6 +964,29 @@ pre code{background:none;padding:0}
 
   const safeName = (s) => (s || 'x-export').replace(/[\\/:*?"<>|\n\r\t]/g, '_').slice(0, 80).trim();
 
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    (document.body || document.documentElement).appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } finally {
+      ta.remove();
+    }
+    if (!ok) throw new Error('clipboard_copy_failed');
+    return true;
+  }
+
   function downloadFile(name, text, mime) {
     const blob = new Blob([text], { type: mime + ';charset=utf-8' });
     const a = document.createElement('a');
@@ -1092,6 +1121,15 @@ pre code{background:none;padding:0}
         toast(t('domFallback'), 7000);
       }
       if (mode === 'grok') { startGrok(data, ctx); return; }
+      if (mode === 'copy_md') {
+        try {
+          await copyTextToClipboard(blocksToMarkdown(data));
+          toast(t('copyMdDone'), 4500);
+        } catch (_) {
+          toast(t('copyMdFailed'), 5000);
+        }
+        return;
+      }
       if (article) {
         const slots = articleRoot(ctx).querySelectorAll('[data-testid="tweetPhoto"]').length;
         const got = [...articleRoot(ctx).querySelectorAll('img')].filter((i) => i.naturalWidth > 0).length;
@@ -1304,6 +1342,7 @@ pre code{background:none;padding:0}
     const items = [
       ['pdf', t('fmtPdf')],
       ['md', t('fmtMd')],
+      ['copy_md', t('fmtCopyMd')],
       ['html', t('fmtHtml')],
       ['grok', t('fmtGrok')],
       ['-', ''],

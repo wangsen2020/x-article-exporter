@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "XExport: X Artículo a PDF - Exportar hilos y artículos de X",
+    "message": "XExport — Gratis: X Artículo a PDF, Hilos · Docs/Markdown",
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "XExport guarda artículos, posts e hilos de X (Twitter) en PDF, Google Docs, Drive, Markdown o HTML. Importa Markdown al editor.",
+    "message": "100% gratis para X (Twitter): exporta artículos e hilos a PDF, Google Docs, Drive, Markdown, HTML o copia para Notion/Obsidian.",
     "description": "Extension description"
   },
   "reviewModalTitle": {
