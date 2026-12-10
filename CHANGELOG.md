@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10.1
+
+- Simplified localized names and summaries after the store metadata review. Export, Copy Markdown and local author filtering remain available. No permission changes.
+
 ## 2.10.0
 
 - Added one-click **Copy Markdown (Notion/Obsidian)** in the X post format menu and toolbar popup to copy clean Markdown directly to the clipboard.

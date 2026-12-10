@@ -1,0 +1,7 @@
+XExport helps you keep useful X articles and threads for later reading. Save a readable PDF with the text and images together, or copy clean Markdown for your own notes. The extension is free to use.
+
+Use the export menu on a post or open the toolbar popup. Saved items can be managed in the local archive, with an author filter to find content again.
+
+The optional Google connection can create an editable document or save a PDF in your own Drive. Connect it only if you want that feature; Google authorization is required for those actions.
+
+Exports depend on the content available in your signed-in X session and the current page layout. You can review a result before sharing it. XExport does not bypass account or content access restrictions.

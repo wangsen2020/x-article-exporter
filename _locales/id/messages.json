@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "XExport — Gratis: Ekspor Artikel & Thread X · PDF/Docs/MD",
+    "message": "XExport — Simpan artikel X ke PDF gratis",
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "100% gratis untuk X (Twitter): ekspor artikel & thread ke PDF, Google Docs, Drive, Markdown, HTML, atau salin ke Notion.",
+    "message": "Simpan artikel dan utas X ke PDF gratis. Salin Markdown dan temukan konten berdasarkan penulis di arsip lokal.",
     "description": "Extension description"
   },
   "reviewModalTitle": {

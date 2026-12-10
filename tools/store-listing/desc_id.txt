@@ -1,0 +1,7 @@
+XExport membantu Anda menyimpan artikel dan utas X untuk dibaca nanti. Simpan teks dan gambar dalam PDF yang mudah dibaca, atau salin Markdown bersih untuk catatan Anda. Ekstensi ini gratis.
+
+Ekspor melalui menu kiriman atau popup bilah alat. Kelola konten tersimpan di arsip lokal dan temukan kembali berdasarkan penulis.
+
+Koneksi Google bersifat opsional untuk membuat dokumen yang dapat diedit atau menyimpan PDF ke Drive Anda sendiri. Hubungkan hanya jika diperlukan; tindakan tersebut memerlukan otorisasi Google.
+
+Hasil bergantung pada konten yang dapat diakses dalam sesi X Anda dan tata letak halaman. Periksa sebelum membagikan. Ekstensi tidak melewati pembatasan akses.
