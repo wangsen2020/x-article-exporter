@@ -12,6 +12,7 @@
   const grid = $('grid');
   const empty = $('empty');
   const qBox = $('q');
+  const authorFilter = $('authorFilter');
   const capBox = $('cap');
 
   let all = [];
@@ -238,28 +239,52 @@
 
   function render() {
     const q = qBox.value.trim().toLowerCase();
-    const rows = q
-      ? all.filter((r) =>
-          [r.title, r.name, r.handle, r.textPreview].join(' ').toLowerCase().includes(q))
-      : all;
+    const author = authorFilter ? authorFilter.value : '';
+    const rows = all.filter((r) => {
+      if (author && (r.handle || '') !== author) return false;
+      if (!q) return true;
+      return [r.title, r.name, r.handle, r.textPreview].join(' ').toLowerCase().includes(q);
+    });
 
     grid.textContent = '';
     rows.forEach((r) => grid.appendChild(card(r)));
     empty.hidden = rows.length > 0;
-    if (q && !rows.length) {
+    if ((q || author) && !rows.length) {
       empty.hidden = false;
       empty.querySelector('strong').textContent = '没有匹配的存档';
     }
   }
 
+  function syncAuthorOptions() {
+    if (!authorFilter) return;
+    const prev = authorFilter.value;
+    const handles = [...new Set(all.map((r) => r.handle).filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b)
+    );
+    authorFilter.textContent = '';
+    const allOpt = document.createElement('option');
+    allOpt.value = '';
+    allOpt.textContent = handles.length ? `全部作者 (${handles.length})` : '全部作者';
+    authorFilter.appendChild(allOpt);
+    handles.forEach((h) => {
+      const opt = document.createElement('option');
+      opt.value = h;
+      opt.textContent = '@' + h;
+      authorFilter.appendChild(opt);
+    });
+    authorFilter.value = handles.includes(prev) ? prev : '';
+  }
+
   async function refresh() {
     all = await XAEArchive.list();
+    syncAuthorOptions();
     const u = await XAEArchive.usage();
     $('usage').textContent = `${u.count} 篇 · ${fmtBytes(u.bytes)}`;
     render();
   }
 
   qBox.addEventListener('input', render);
+  if (authorFilter) authorFilter.addEventListener('change', render);
 
   const guideBtn = $('openGuide');
   if (guideBtn) {

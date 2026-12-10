@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "XExport: X Artigo para PDF - Exportar threads e artigos do X",
+    "message": "XExport — Grátis: X Artigo para PDF, Threads · Docs/Markdown",
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "XExport salva artigos, posts e threads do X (Twitter) em PDF, Google Docs, Drive, Markdown ou HTML. Importe Markdown no editor.",
+    "message": "100% grátis para X (Twitter): salve artigos e threads em PDF, Google Docs, Drive, Markdown, HTML ou copie para Notion/Obsidian.",
     "description": "Extension description"
   },
   "reviewModalTitle": {

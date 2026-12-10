@@ -24,6 +24,7 @@
       cloudGroup: 'Google 云端同步',
       pdf: '导出为 PDF',
       md: '导出为 Markdown',
+      copyMd: '复制 Markdown（Notion/Obsidian）',
       html: '导出为 HTML（自包含）',
       grok: 'Grok Markdown（AI 整理）',
       gdoc: '转存到 Google Docs',
@@ -48,6 +49,7 @@
       cloudGroup: 'Google Cloud Sync',
       pdf: 'Export as PDF',
       md: 'Export as Markdown',
+      copyMd: 'Copy Markdown (Notion/Obsidian)',
       html: 'Offline HTML (inlined)',
       grok: 'Grok Markdown (AI)',
       gdoc: 'Save to Google Docs',
@@ -72,6 +74,7 @@
       cloudGroup: 'Sincronización Google',
       pdf: 'Exportar a PDF',
       md: 'Exportar a Markdown',
+      copyMd: 'Copiar Markdown (Notion/Obsidian)',
       html: 'HTML autónomo offline',
       grok: 'Grok Markdown (IA)',
       gdoc: 'Guardar en Google Docs',
@@ -96,6 +99,7 @@
       cloudGroup: 'Sincronização Google',
       pdf: 'Exportar PDF',
       md: 'Exportar Markdown',
+      copyMd: 'Copiar Markdown (Notion/Obsidian)',
       html: 'HTML autônomo offline',
       grok: 'Grok Markdown (IA)',
       gdoc: 'Salvar no Google Docs',
@@ -120,6 +124,7 @@
       cloudGroup: 'Google クラウド連携',
       pdf: 'PDF で保存',
       md: 'Markdown で保存',
+      copyMd: 'Markdown をコピー (Notion)',
       html: 'HTML（オフライン完結）',
       grok: 'Grok Markdown (AI)',
       gdoc: 'Google ドキュメントに保存',
@@ -144,6 +149,7 @@
       cloudGroup: 'Sinkronisasi Google',
       pdf: 'Ekspor PDF',
       md: 'Ekspor Markdown',
+      copyMd: 'Salin Markdown (Notion)',
       html: 'HTML Offline mandiri',
       grok: 'Grok Markdown (AI)',
       gdoc: 'Simpan ke Google Docs',
@@ -168,6 +174,7 @@
       cloudGroup: 'مزامنة Google السحابية',
       pdf: 'تصدير PDF',
       md: 'تصدير Markdown',
+      copyMd: 'نسخ Markdown (Notion)',
       html: 'HTML مستقل بدون اتصال',
       grok: 'Grok Markdown (AI)',
       gdoc: 'حفظ في Google Docs',
@@ -216,6 +223,7 @@
   $('lblCloud').textContent = T.cloudGroup;
   $('lblPdf').textContent = T.pdf;
   $('lblMd').textContent = T.md;
+  $('lblCopyMd').textContent = T.copyMd;
   $('lblHtml').textContent = T.html;
   $('lblGrok').textContent = T.grok;
   $('lblGdoc').textContent = T.gdoc;
@@ -271,7 +279,7 @@
     bar.className = 'status-bar ok';
     state.textContent = T.ready;
 
-    [['pdf', 'pdf'], ['md', 'md'], ['html', 'html'], ['grok', 'grok'], ['gdoc', 'gdoc'], ['gdrive', 'gdrive']].forEach(
+    [['pdf', 'pdf'], ['md', 'md'], ['copy_md', 'copy_md'], ['html', 'html'], ['grok', 'grok'], ['gdoc', 'gdoc'], ['gdrive', 'gdrive']].forEach(
       ([id, mode]) => {
         const btn = $(id);
         btn.disabled = false;
