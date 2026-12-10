@@ -23,12 +23,13 @@
   .sub{color:var(--mut);font-size:.9em;margin:0 0 20px}
 
   .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
-  input[type=search],input[type=number]{
+  input[type=search],input[type=number],select{
     font:inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line);
     background:var(--card);color:var(--fg);outline:none}
   input[type=search]{flex:1;min-width:200px}
+  select{height:38px;cursor:pointer;max-width:200px}
   input[type=number]{width:90px;border-radius:8px}
-  input:focus{border-color:var(--acc)}
+  input:focus,select:focus{border-color:var(--acc)}
   button{font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
          background:var(--card);color:var(--fg);cursor:pointer}
   button:hover{background:var(--chip)}
@@ -68,6 +69,9 @@
 
   <div class="bar">
     <input type="search" id="q" placeholder="搜索标题、作者、正文…">
+    <select id="authorFilter" aria-label="按作者筛选">
+      <option value="">全部作者</option>
+    </select>
     <label style="color:var(--mut);font-size:.88em">最多保留
       <input type="number" id="cap" min="0" step="10" title="0 表示不限">
       篇</label>

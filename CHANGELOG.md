@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.0
+
+- Added one-click **Copy Markdown (Notion/Obsidian)** in the X post format menu and toolbar popup to copy clean Markdown directly to the clipboard.
+- Added an **Author Filter** dropdown in the local archive (`options.html`) so users can quickly filter saved posts and articles by `@handle`.
+- Updated extension titles and store summaries across all 7 locales to highlight 100% free usage without paywalls.
+
 ## 2.9.0
 
 - Added a centered review prompt modal on X after 5 successful exports (repeating at most 3 times: 5th, 20th, and 35th exports).
